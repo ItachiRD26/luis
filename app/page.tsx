@@ -8,7 +8,9 @@ import {
   TrendingUp,
   Globe,
   Paintbrush,
-  MessageCircle,
+  Shield,
+  Heart,
+  Star,
   Truck,
 } from "lucide-react"
 
@@ -43,13 +45,13 @@ export default function Home() {
               </span>
             </div>
             <nav className="hidden md:flex items-center gap-8">
-              <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
-              <a href="#how" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">How it Works</a>
+              <a href="#expertise" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Our Expertise</a>
+              <a href="#why-us" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Why Us</a>
               <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
               <a href="#contact" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
             </nav>
             <Button asChild variant="default" size="default" className="bg-primary hover:bg-accent text-primary-foreground shadow-md shadow-primary/30">
-              <a href="#contact">Let's Talk</a>
+              <a href="#contact">Get in Touch</a>
             </Button>
           </div>
         </div>
@@ -62,25 +64,25 @@ export default function Home() {
           <div className="max-w-[52rem] mx-auto text-center relative">
             <div className="inline-flex items-center gap-2 bg-primary/[0.08] border border-primary/15 rounded-full px-4 py-1.5 text-sm font-medium text-accent mb-7">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Now selling on 6+ platforms
+              Selling on 6+ platforms
             </div>
             <h2 className="text-4xl md:text-6xl lg:text-[4.5rem] font-black tracking-[-0.04em] leading-[1.08] text-balance mb-6">
-              We sell on the internet{" "}
+              Ecommerce{" "}
               <span className="text-primary relative inline-block">
-                so you don't have to.
+                done differently.
                 <span className="absolute bottom-0.5 -left-1 -right-1 h-2 bg-primary/15 rounded-sm -z-10" />
               </span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-8 max-w-[38rem] mx-auto">
-              Hihihaha LLC manages, scales, and optimizes online stores across Amazon, eBay, Etsy, Shopify, and more.
-              We handle the chaos of multi-platform ecommerce — you keep the profits.
+              Hihihaha LLC is a U.S.-registered company focused on managing and growing multiple online stores
+              across Amazon, eBay, Etsy, Shopify, and more.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="lg" className="bg-primary hover:bg-accent text-primary-foreground text-base shadow-md shadow-primary/30">
-                <a href="#services">See What We Do</a>
+                <a href="#about">Learn More</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="text-base bg-transparent">
-                <a href="#contact">Get in Touch</a>
+                <a href="#contact">Contact Us</a>
               </Button>
             </div>
             <p className="mt-12 text-2xl font-hand text-primary -rotate-2">
@@ -90,15 +92,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Platform Marquee
-       *  CSS required in globals.css:
-       *  @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-       *  .animate-marquee { animation: marquee-scroll 25s linear infinite; }
-       *  .marquee-mask { mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); }
-       */}
+      {/* Platform Marquee */}
       <section className="py-8 border-y border-border bg-card overflow-hidden">
         <p className="text-center text-xs uppercase tracking-[0.15em] font-semibold text-muted-foreground mb-5">
-          Platforms we operate on daily
+          Platforms where we sell
         </p>
         <div className="marquee-mask overflow-hidden">
           <div className="flex w-max animate-marquee">
@@ -115,53 +112,77 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What We Do */}
-      <section className="py-20 md:py-28" id="services">
+      {/* Stats Section */}
+      <section className="py-16 md:py-20 bg-secondary/30">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: <ShoppingBag className="w-6 h-6 text-primary" />, big: "6+", label: "Sales Platforms" },
+              { icon: <TrendingUp className="w-6 h-6 text-primary" />, big: "24/7", label: "Store Operations" },
+              { icon: <Globe className="w-6 h-6 text-primary" />, big: "Global", label: "Customer Reach" },
+              { icon: <Shield className="w-6 h-6 text-primary" />, big: "100%", label: "U.S. Registered" },
+            ].map((stat, i) => (
+              <div key={i} className="text-center py-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+                  {stat.icon}
+                </div>
+                <div className="text-3xl md:text-4xl font-black text-primary tracking-tight leading-none mb-1">
+                  {stat.big}
+                </div>
+                <p className="text-sm text-muted-foreground font-medium">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Expertise */}
+      <section className="py-20 md:py-28" id="expertise">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="mb-12">
             <p className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] font-bold text-primary mb-3">
               <span className="w-5 h-0.5 bg-primary rounded-full" />
-              What We Do
+              Our Expertise
             </p>
             <h2 className="text-3xl md:text-[2.8rem] font-extrabold tracking-tight leading-[1.15] mb-4">
-              End-to-end ecommerce,<br />handled by real humans.
+              What drives our<br />online stores forward.
             </h2>
             <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-              From listing creation to customer service, we run your online stores like they're our own — because your
-              success is ours too.
+              We combine deep marketplace knowledge with strong brand building to deliver real value to customers
+              around the world.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               {
                 icon: <ShoppingBag className="w-5.5 h-5.5 text-primary" />,
-                title: "Multi-Platform Store Management",
-                desc: "We run your stores on Amazon, eBay, Etsy, Shopify, and Walmart simultaneously. One team, all platforms, zero headaches.",
+                title: "Multi-Platform Retail",
+                desc: "We operate stores across Amazon, eBay, Etsy, Shopify, Walmart, and TikTok Shop — reaching customers wherever they shop.",
               },
               {
                 icon: <Paintbrush className="w-5.5 h-5.5 text-primary" />,
-                title: "Brand Identity & Listings",
-                desc: 'Professional product listings, optimized titles, scroll-stopping images, and branding that makes buyers click "Add to Cart."',
+                title: "Digital Branding",
+                desc: "We build strong, trustworthy brand identities with professional listings, optimized content, and visuals that stand out.",
               },
               {
                 icon: <TrendingUp className="w-5.5 h-5.5 text-primary" />,
-                title: "Sales & Growth Strategy",
-                desc: "We analyze what's selling, what's not, and where the opportunity is. Data-driven decisions to scale your revenue month over month.",
+                title: "Growth & Optimization",
+                desc: "We use data-driven strategies to continuously improve performance, scale revenue, and identify new opportunities across all our stores.",
               },
               {
-                icon: <MessageCircle className="w-5.5 h-5.5 text-primary" />,
-                title: "Customer Support & Reviews",
-                desc: "We handle buyer inquiries, returns, and disputes professionally. Happy customers = better reviews = more sales.",
+                icon: <Heart className="w-5.5 h-5.5 text-primary" />,
+                title: "Customer Experience",
+                desc: "Every buyer matters. We focus on fast responses, smooth transactions, and building the kind of trust that earns five-star reviews.",
               },
               {
                 icon: <Truck className="w-5.5 h-5.5 text-primary" />,
                 title: "Fulfillment & Logistics",
-                desc: "Inventory tracking, shipping coordination, FBA management — we make sure every order gets where it needs to go, on time.",
+                desc: "From inventory management to shipping coordination and FBA, we make sure every order arrives on time, every time.",
               },
               {
                 icon: <Globe className="w-5.5 h-5.5 text-primary" />,
-                title: "International Expansion",
-                desc: "Want to sell in new markets? We set up and manage cross-border stores so your products reach buyers worldwide.",
+                title: "Global Reach",
+                desc: "Our stores serve customers worldwide. We manage cross-border operations to bring our products to new markets around the globe.",
               },
             ].map((service, i) => (
               <Card
@@ -180,56 +201,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it Works */}
-      <section className="py-20 md:py-28 bg-foreground text-primary-foreground relative overflow-hidden" id="how">
+      {/* Why Us */}
+      <section className="py-20 md:py-28 bg-foreground text-primary-foreground relative overflow-hidden" id="why-us">
         <div className="absolute -top-28 -left-28 w-[400px] h-[400px] rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative">
           <p className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] font-bold text-primary/80 mb-3">
             <span className="w-5 h-0.5 bg-primary/80 rounded-full" />
-            How It Works
+            Why Hihihaha
           </p>
           <h2 className="text-3xl md:text-[2.8rem] font-extrabold tracking-tight leading-[1.15] mb-4 text-white">
-            Three steps. Zero stress.
+            What sets us apart.
           </h2>
           <p className="text-lg text-white/40 max-w-xl leading-relaxed mb-12">
-            We keep things simple because ecommerce is already complicated enough.
+            We're not just another online store. Here's what makes us different.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { n: "1", title: "Tell Us Your Goals", desc: "What do you sell? Where do you want to sell? How fast do you want to grow? We start with your vision." },
-              { n: "2", title: "We Build & Launch", desc: "Our team sets up your stores, creates optimized listings, and puts together the operations playbook for your brand." },
-              { n: "3", title: "Grow & Scale Together", desc: "We manage day-to-day operations, optimize performance, and open new channels as you grow. You focus on what matters." },
-            ].map((step, i) => (
+              {
+                icon: <Shield className="w-5 h-5 text-primary" />,
+                title: "Trust & Transparency",
+                desc: "As a U.S.-registered LLC, we operate with full accountability. Our customers know exactly who they're buying from.",
+              },
+              {
+                icon: <Star className="w-5 h-5 text-primary" />,
+                title: "Quality First",
+                desc: "We carefully curate every product we sell and maintain high standards across all our stores, because our reputation is everything.",
+              },
+              {
+                icon: <Globe className="w-5 h-5 text-primary" />,
+                title: "Everywhere You Shop",
+                desc: "From Amazon to Etsy to TikTok Shop — we meet customers on the platforms they already love and trust.",
+              },
+            ].map((item, i) => (
               <div
                 key={i}
                 className="bg-white/[0.05] border border-white/[0.08] rounded-xl p-8 hover:bg-white/[0.08] hover:border-primary/30 transition-all"
               >
-                <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center font-extrabold text-lg text-white shadow-lg shadow-primary/30 mb-5">
-                  {step.n}
+                <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-5">
+                  {item.icon}
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-white">{step.title}</h3>
-                <p className="text-white/40 text-sm leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Numbers */}
-      <section className="py-20 md:py-24">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { big: "6+", label: "Sales Platforms" },
-              { big: "24/7", label: "Store Monitoring" },
-              { big: "100%", label: "U.S. Registered" },
-              { big: "\u221E", label: "Growth Potential" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center py-6">
-                <div className="text-4xl md:text-5xl font-black text-primary tracking-tight leading-none mb-2">
-                  {stat.big}
-                </div>
-                <p className="text-sm text-muted-foreground font-medium">{stat.label}</p>
+                <h3 className="text-lg font-bold mb-2 text-white">{item.title}</h3>
+                <p className="text-white/40 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -250,18 +262,19 @@ export default function Home() {
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  <strong className="text-foreground">Hihihaha LLC</strong> is a U.S.-registered ecommerce company that
-                  manages and scales online stores across multiple marketplaces. We work with Amazon, eBay, Etsy,
-                  Shopify, Walmart, and TikTok Shop.
+                  <strong className="text-foreground">Hihihaha LLC</strong> is a U.S.-registered company focused on
+                  managing and growing multiple online stores. We specialize in eCommerce operations, digital branding,
+                  and online retail across platforms like Amazon, eBay, Etsy, Shopify, Walmart, and TikTok Shop.
                 </p>
                 <p>
-                  We believe ecommerce should be{" "}
-                  <strong className="text-foreground">profitable, scalable, and — dare we say — fun</strong>. Our team
-                  combines marketplace expertise with hands-on execution, so you get results without the growing pains.
+                  Our goal is simple:{" "}
+                  <strong className="text-foreground">build trustworthy online brands that offer real value
+                  to customers around the world</strong>. We believe ecommerce should be profitable, scalable,
+                  and — dare we say — fun.
                 </p>
                 <p>
-                  Whether you're launching your first product or managing thousands of SKUs, we're the partner that
-                  treats your business like our own.
+                  From product sourcing to customer experience, we handle every aspect of our online retail
+                  operations with care, expertise, and a commitment to quality.
                 </p>
               </div>
             </div>
@@ -289,17 +302,17 @@ export default function Home() {
             <div className="absolute -top-16 -right-16 w-52 h-52 bg-white/[0.08] rounded-full" />
             <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-white/[0.05] rounded-full" />
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight mb-3 relative">
-              Ready to sell everywhere<br />without the everywhere headache?
+              Interested in what we do?<br />We'd love to connect.
             </h2>
             <p className="text-lg opacity-85 max-w-md mx-auto mb-8 relative">
-              Let's talk about your products, your goals, and how we can start growing your online sales this month.
+              Whether it's a business inquiry, a partnership opportunity, or just curiosity — drop us a line.
             </p>
             <Button
               asChild
               size="lg"
               className="bg-white text-accent font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all relative text-base"
             >
-              <a href="#contact">Start a Conversation</a>
+              <a href="#contact">Reach Out</a>
             </Button>
           </div>
         </div>
@@ -314,10 +327,10 @@ export default function Home() {
               Get in Touch
             </p>
             <h2 className="text-3xl md:text-[2.8rem] font-extrabold tracking-tight leading-[1.15] mb-4">
-              Let's figure out your next move.
+              Let's talk.
             </h2>
             <p className="text-lg text-muted-foreground max-w-lg mx-auto">
-              Whether you have a quick question or a full project in mind, we'd love to hear from you.
+              Have a question, a business inquiry, or want to learn more about what we do? We'd love to hear from you.
             </p>
           </div>
           <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-4">
@@ -362,7 +375,7 @@ export default function Home() {
               />
               <span className="text-lg font-extrabold tracking-tight">Hihihaha LLC</span>
             </div>
-            <p className="text-muted-foreground text-sm">We sell so you don't have to.</p>
+            <p className="text-muted-foreground text-sm">Ecommerce done differently.</p>
             <p className="text-xs text-muted-foreground">
               © {new Date().getFullYear()} Hihihaha LLC. All rights reserved.
             </p>
